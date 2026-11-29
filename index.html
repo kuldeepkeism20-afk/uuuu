@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#100d26" />
+    <meta name="description" content="A tiny birthday world made just for you." />
+    <title>A little birthday world</title>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Sacramento&display=swap');
+:root{font-family:'DM Sans',sans-serif;color:#f6edf7;background:#100d26;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;font-weight:400;--ink:#f6edf7;--muted:#b9adc7;--pink:#f5a3c6;--gold:#edca89;--line:rgba(255,230,247,.14);--serif:'DM Serif Display',Georgia,serif;--script:'Sacramento',cursive}
+*{box-sizing:border-box}body{margin:0;min-width:320px;min-height:100vh;background:#100d26}button,input,textarea{font:inherit}button{color:inherit}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #f4a8cc;outline-offset:3px}button:disabled{opacity:.42;cursor:not-allowed}
+.world{position:relative;isolation:isolate;display:flex;min-height:100svh;flex-direction:column;overflow:hidden;padding:0 24px 20px;background:radial-gradient(ellipse at 50% 35%,rgba(75,44,103,.54),transparent 47%),radial-gradient(ellipse at 92% 92%,rgba(38,49,89,.38),transparent 42%),linear-gradient(150deg,#17112f 0%,#100d26 49%,#17132f 100%)}.world:before,.world:after{position:absolute;z-index:-1;content:"";pointer-events:none}.world:before{inset:0;background-image:radial-gradient(ellipse at 50% 105%,rgba(228,147,198,.08),transparent 35%),linear-gradient(180deg,rgba(8,8,24,.06),rgba(8,8,24,.2))}.world:after{inset:auto 0 0;height:150px;background:linear-gradient(0deg,rgba(13,11,30,.28),transparent)}
+.sky{position:absolute;z-index:-1;inset:0;overflow:hidden;pointer-events:none}.moon{position:absolute;top:11%;right:13%;width:92px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 32%,#fff5dc,#f1d6be 48%,#c9a8b8 100%);box-shadow:0 0 32px #f4d8c944,0 0 100px #dfa9d02b;opacity:.82}.moon:after{position:absolute;content:"";width:88px;height:88px;top:-8px;left:22px;border-radius:50%;background:#15112d}.star{position:absolute;border-radius:50%;background:#fff3dc;box-shadow:0 0 8px #f7e6ff;animation:twinkle 3s ease-in-out infinite alternate;opacity:.65}.lantern{position:absolute;display:grid;place-items:center;width:34px;height:43px;border:1px solid #f2c99a66;border-radius:48% 48% 43% 43%;color:#ffe8b7;font-size:12px;background:linear-gradient(180deg,#fbd9944d,#df809e22);box-shadow:0 0 15px #f3bb8133,0 0 38px #eb9d8330;animation:lantern-drift 8s ease-in-out infinite}.lantern-one{left:10%;top:32%}.lantern-two{right:11%;top:50%;transform:scale(.72);animation-delay:-3s}.lantern-three{left:19%;top:73%;transform:scale(.55);animation-delay:-5s}.firefly{position:absolute;width:4px;height:4px;border-radius:50%;background:#f8d59b;box-shadow:0 0 12px 3px #f5d09099;animation:firefly 6s ease-in-out infinite}.firefly-one{left:22%;top:24%}.firefly-two{right:23%;top:69%;animation-delay:-2s}.firefly-three{left:72%;top:31%;animation-delay:-4s}
+.topbar{position:relative;z-index:2;display:grid;grid-template-columns:44px 1fr 88px;align-items:center;width:min(100%,1040px);height:68px;margin:0 auto}.top-actions{display:flex;justify-content:flex-end;gap:8px}.icon-button{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:rgba(255,255,255,.035);color:#e8dced;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}.icon-button:hover{background:#ffffff12;border-color:#f6b9d675;transform:translateY(-1px)}.chapter-status{display:flex;align-items:center;justify-content:center;gap:9px;color:#c7bad0;font-size:11px;letter-spacing:.07em;text-transform:uppercase}.status-dot,.signature-dot{width:5px;height:5px;border-radius:50%;background:var(--pink);box-shadow:0 0 9px #f5a3c6}.progress-wrap{position:relative;z-index:2;width:min(100%,420px);height:3px;margin:2px auto 0}.progress-track{height:2px;overflow:hidden;border-radius:2px;background:#ffffff13}.progress-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,#eb9fc0,#f1d195);box-shadow:0 0 9px #f4aac7}
+.story-screen{position:relative;z-index:1;display:flex;width:min(100%,720px);min-height:calc(100svh - 140px);flex:1;flex-direction:column;align-items:center;justify-content:center;margin:0 auto;padding:34px 0 42px;text-align:center}.eyebrow{margin:0 0 14px;color:#f0bbd2;font-size:10px;font-weight:600;letter-spacing:.19em;line-height:1.6;text-transform:uppercase}h1{max-width:680px;margin:0;color:#fff4fb;font-family:var(--script);font-size:58px;font-weight:400;line-height:.98;text-shadow:0 2px 32px #f4a4ca30}.cover-subtitle{margin:2px auto 0;color:#d9c8dc;font-size:13px;letter-spacing:.015em}.intro-copy,.story-copy{max-width:500px;margin:22px auto 0;color:#ddd1e2;font-family:var(--serif);font-size:19px;line-height:1.65}.small-note{margin:15px auto 0;color:#a89bb8;font-size:12px;line-height:1.6}.cover-illustration{position:relative;display:grid;place-items:center;width:220px;height:196px;margin:18px auto 0}.cover-moon{position:absolute;top:18px;left:48px;width:134px;height:134px;border:1px solid #f5d8aa33;border-radius:50%;background:radial-gradient(circle at 45% 45%,#f5dca51a,transparent 68%);box-shadow:0 0 48px #edc78d13}.cover-cat{position:absolute;z-index:1;top:50px;left:72px;font-size:64px;filter:drop-shadow(0 6px 12px #08071870);animation:cat-float 4s ease-in-out infinite}.cover-cake{position:absolute;z-index:2;right:13px;bottom:25px;font-size:38px;transform:rotate(8deg);filter:drop-shadow(0 4px 11px #f19aba40)}.cover-flower{position:absolute;bottom:33px;left:27px;color:#ffbad5;font-size:28px;animation:flower-spin 12s linear infinite}.cover-star{position:absolute;color:#f8dca6;text-shadow:0 0 10px #f7dfa8}.star-a{right:26px;top:32px}.star-b{left:27px;top:72px;font-size:20px}.cover-note{display:flex;align-items:center;gap:8px;margin:24px auto 0;color:#c8b7cf;font-size:12px}.cover-note svg{color:#f3c9df}.screen-actions{display:flex;justify-content:center;margin-top:27px}.button{display:inline-flex;min-height:44px;align-items:center;justify-content:center;gap:9px;padding:0 20px;border:1px solid transparent;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600;transition:transform .18s,filter .18s,background .18s,box-shadow .18s}.button:hover{transform:translateY(-2px);filter:brightness(1.07)}.button:active{transform:scale(.98)}.button-primary{color:#321b35;background:linear-gradient(110deg,#f2a9c7,#efc591);box-shadow:0 5px 25px #e996bc30}.button-primary:hover{box-shadow:0 7px 30px #e996bc50}.button-quiet{border-color:var(--line);color:#e1d4e5;background:#ffffff08}.button-soft{border-color:#e9a7c944;color:#f5c5d9;background:#f4a4c50e}
+.rose-scene{position:relative;display:grid;place-items:center;width:210px;height:210px;margin-top:22px}.rose-glow{position:absolute;width:152px;height:152px;border-radius:50%;background:radial-gradient(circle,#ed8daf25,transparent 69%);filter:blur(4px)}.rose{position:relative;font-size:77px;filter:drop-shadow(0 9px 18px #f39fc842);animation:rose-float 4s ease-in-out infinite}.rose-petal{position:absolute;color:#f7d29c}.petal-one{top:26px;right:27px;animation:twinkle 2s infinite alternate}.petal-two{bottom:37px;left:23px;font-size:21px}.cake-scene{position:relative;display:flex;width:290px;height:238px;flex-direction:column;align-items:center;justify-content:flex-end;margin:6px auto 12px;padding-bottom:24px;isolation:isolate}.crescent{position:absolute;top:0;left:22px;color:#f8deb4;font-family:Georgia,serif;font-size:74px;line-height:1;filter:drop-shadow(0 0 16px #f9d79377);transform:rotate(-26deg)}.cake-cat{position:absolute;top:25px;right:37px;font-size:45px;filter:drop-shadow(0 0 12px #e69fc933);animation:cat-float 3s ease-in-out infinite}.cake{position:relative;z-index:2;width:170px;height:36px;border:1px solid #ffd3e333;border-radius:8px 8px 13px 13px;box-shadow:inset 0 8px 0 #ffe1ec99,0 5px 12px #08071d66}.cake-top{z-index:3;width:130px;height:25px;margin-bottom:-2px;border-radius:9px 9px 7px 7px;background:linear-gradient(90deg,#dc80a7,#f3a5c1 45%,#cf729b)}.cake-mid{background:linear-gradient(90deg,#a64d88,#d87da5 50%,#a64d88)}.cake-bottom{height:40px;background:linear-gradient(90deg,#d989ae,#f6bfd0 50%,#ce769e)}.cake-plate{z-index:1;width:218px;height:11px;margin-top:-3px;border:1px solid #f5d9df73;border-radius:50%;background:#f9e3ed2e;box-shadow:0 4px 18px #ee9fbc26}.cake-candles{position:absolute;z-index:4;bottom:162px;display:flex;gap:19px}.cake-candles i{position:relative;width:5px;height:24px;border-radius:3px;background:repeating-linear-gradient(140deg,#ffe6bc 0 5px,#df93b5 5px 9px)}.cake-candles i:before{position:absolute;content:"";width:9px;height:13px;top:-14px;left:-2px;border-radius:60% 40% 55% 45%;background:#ffd878;box-shadow:0 0 14px 4px #ffcf6e99;animation:candle-flicker .7s ease-in-out infinite alternate}.cake-candles i:nth-child(2):before{animation-delay:-.36s}.cake-candles i:nth-child(3):before{animation-delay:-.17s}.button-wish{position:relative;overflow:hidden;min-height:48px;margin-top:21px;padding:0 23px;border:1px solid #f7b7d681;color:#fff0f8;background:#d96e9f33;touch-action:none;user-select:none}.button-wish:before{position:absolute;z-index:-1;inset:0;content:"";width:0;background:linear-gradient(90deg,#f2a0c4aa,#efc391bb);transition:width 1.65s linear}.button-wish.is-holding:before{width:100%}.button-wish.is-holding{color:#341b38}.cake-celebrated .cake{animation:cake-pop .55s ease-out}.celebration-copy{color:#f5d2e0}.confetti{position:absolute;z-index:8;inset:-26px -80px;overflow:hidden;pointer-events:none}.confetti i{position:absolute;top:-12px;width:6px;height:10px;border-radius:2px;background:hsl(var(--hue) 72% 75%);transform:rotate(calc(var(--i) * 19deg));animation:confetti-fall var(--duration) linear infinite;animation-delay:calc(var(--i) * -.12s)}
+.quiz-panel{width:min(100%,470px);margin-top:24px;text-align:left}.quiz-count,.memory-index{display:flex;justify-content:space-between;color:#d9a8c3;font-size:10px;font-weight:600;letter-spacing:.15em;text-transform:uppercase}.quiz-count span,.memory-index span{color:#9588a4}.quiz-panel h2{margin:15px 0 20px;color:#f8edf7;font-family:var(--serif);font-size:25px;font-weight:400;line-height:1.3}.answer-list{display:grid;gap:9px}.answer-option{display:flex;min-height:48px;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;border:1px solid #ffffff19;border-radius:9px;color:#e5dbe8;text-align:left;background:#ffffff06;cursor:pointer;transition:border .2s,background .2s}.answer-option:hover,.answer-selected{border-color:#eaa6c766;background:#e99bbc13}.answer-option>span{display:grid;place-items:center;width:20px;height:20px;color:#f1b3cd}.answer-dot{width:8px;height:8px;border:1px solid #c8b4cf;border-radius:50%}.answer-reveal{margin-top:14px;padding:13px 15px;border-left:2px solid #e8a4c5;color:#d8cadf;background:#f8c7e00b;font-family:var(--serif);font-size:15px;line-height:1.55}.quiz-controls{display:flex;justify-content:space-between;margin-top:19px}.text-button{display:inline-flex;align-items:center;gap:4px;border:0;color:#d9b2cb;background:transparent;cursor:pointer;font-size:12px}
+.sleeping-cat{position:relative;display:grid;place-items:center;width:210px;height:210px;margin-top:27px;border:1px solid #f4d19d44;border-radius:50%;background:radial-gradient(circle,#9b67922e 0%,#26203d24 58%,transparent 70%);box-shadow:inset 0 0 30px #e9b5d10c,0 0 34px #e9b5d118;cursor:pointer}.sleep-cat-emoji{position:relative;z-index:1;font-size:75px;filter:drop-shadow(0 8px 15px #09071880);animation:cat-sleep 2.8s ease-in-out infinite}.cat-awake .sleep-cat-emoji{animation:cat-pop .5s ease-out}.sleep-z{position:absolute;top:34px;right:25px;color:#e9c9df;font-family:var(--script);font-size:21px;animation:z-float 2.4s ease-in-out infinite}.cat-orbit{position:absolute;width:168px;height:74px;border:1px solid #f8dba51f;border-radius:50%;transform:rotate(36deg)}.orbit-b{transform:rotate(-36deg);border-color:#eba7ca21}
+.gift-scene{position:relative;display:block;width:205px;height:190px;margin:24px auto 4px;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 12px 15px #08071755)}.gift-box{position:absolute;left:28px;bottom:15px;width:150px;height:105px;border:1px solid #f5c39866;border-radius:5px 5px 13px 13px;background:linear-gradient(135deg,#d67eac,#a75085 65%,#8c4177);box-shadow:inset 0 12px 25px #ffc4d533}.gift-box:before{position:absolute;content:"";top:0;bottom:0;left:69px;width:15px;background:linear-gradient(90deg,#f2d18a,#ffe8b5,#d6a85e)}.gift-lid{position:absolute;z-index:2;top:56px;left:19px;width:168px;height:32px;border:1px solid #ffe2ac99;border-radius:7px;background:linear-gradient(180deg,#f4c98a,#d39a67);transform-origin:20% 100%;transition:transform .65s cubic-bezier(.2,.8,.2,1)}.gift-lid:before,.gift-lid:after{position:absolute;content:"";top:-27px;width:29px;height:24px;border:5px solid #f4d28e;border-radius:70% 70% 20% 70%}.gift-lid:before{left:51px;transform:rotate(23deg)}.gift-lid:after{left:78px;border-radius:70% 70% 70% 20%;transform:rotate(-23deg)}.gift-lid i{position:absolute;top:0;left:70px;width:15px;height:100%;background:#ffe5a9}.gift-is-open .gift-lid{transform:translate(-28px,-53px) rotate(-17deg)}.gift-is-open .gift-message{opacity:1;transform:translateY(-24px) scale(1)}.gift-message{position:absolute;z-index:3;top:22px;left:86px;color:#f7d798;font-size:33px;opacity:0;transform:translateY(12px) scale(.5);transition:all .55s .1s}.gift-spark{position:absolute;z-index:4;color:#f6d991;text-shadow:0 0 10px #f4d693;animation:twinkle 1.6s infinite alternate}.gift-spark-a{top:18px;left:35px}.gift-spark-b{right:20px;top:73px;font-size:22px;animation-delay:-.7s}
+.memory-wrap{width:min(100%,480px);margin-top:28px;text-align:left}.memory-entry{position:relative;min-height:185px;margin:12px 0;padding:29px 28px 25px;border:1px solid #f5d1e01c;border-radius:3px 13px 3px 13px;background:linear-gradient(130deg,#ffffff0a,#ffffff03);box-shadow:0 14px 42px #05041333}.memory-mark{position:absolute;top:4px;right:21px;color:#eaa9c949;font-family:var(--serif);font-size:68px;line-height:1}.memory-entry h2{position:relative;margin:15px 0 9px;color:#f4dce9;font-family:var(--serif);font-size:24px;font-weight:400}.memory-entry p{max-width:365px;margin:0;color:#c5b7cd;font-size:14px;line-height:1.7}.memory-controls{display:flex;align-items:center;justify-content:space-between;margin-top:11px}.memory-dots{display:flex;gap:8px}.memory-dots button{width:5px;height:5px;padding:0;border:0;border-radius:50%;background:#75657f;cursor:pointer}.memory-dots .dot-active{background:#efacc9;box-shadow:0 0 8px #ed9ec5}
+.gallery-grid{display:grid;width:min(100%,520px);grid-template-columns:1fr 1fr;gap:11px;margin-top:22px}.photo-tile{position:relative;display:block;min-width:0;aspect-ratio:1.13;border:1px solid #f9d6e238;border-radius:8px;overflow:hidden;background:linear-gradient(145deg,#844d79,#392b54 52%,#cf9b9d);cursor:zoom-in;text-align:left}.photo-tile:first-child{grid-row:span 2;aspect-ratio:auto;min-height:100%}.photo-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .3s}.photo-tile:hover img{transform:scale(1.05);filter:saturate(1.1)}.photo-fallback{position:absolute;inset:0;display:grid;place-items:center;color:#fff4dd;font-size:32px;background:linear-gradient(140deg,#bd89a844,#29204733 58%,#e0bd9b33);pointer-events:none}.photo-caption{position:absolute;right:0;bottom:0;left:0;display:grid;gap:3px;padding:25px 11px 10px;color:#fff4f8;background:linear-gradient(0deg,#100b21d9,transparent)}.photo-caption b{font-family:var(--serif);font-size:14px;font-weight:400}.photo-caption small{overflow:hidden;color:#e2d4e4;font-size:10px;text-overflow:ellipsis;white-space:nowrap}.empty-gallery{display:grid;width:min(100%,340px);justify-items:center;gap:11px;margin:35px auto 0;padding:38px 20px;border:1px dashed #f3c5da4d;border-radius:12px;color:#e7cadd;background:#ffffff06;cursor:pointer}.empty-gallery small{color:#f0afd0}
+.letter-paper{position:relative;width:min(100%,470px);min-height:228px;margin:29px auto 0;padding:28px 29px 26px;border:1px solid #f1d5a4;border-radius:3px 2px 5px 2px;color:#423044;text-align:left;background:linear-gradient(113deg,#fff1d9,#f4e3d1 68%,#f8ead9);box-shadow:4px 7px 0 #bf95a22b,0 18px 55px #03020e55;transform:rotate(-.5deg)}.letter-paper:before{position:absolute;inset:9px;border:1px solid #bc849233;content:"";pointer-events:none}.letter-rule{position:relative;color:#9c6682;font-family:var(--script);font-size:20px}.letter-paper p{position:relative;margin:16px 0 20px;font-family:var(--script);font-size:28px;line-height:1.42;white-space:pre-wrap}.letter-signoff{position:relative;display:block;color:#9d6882;text-align:right;font-family:var(--script);font-size:21px}.letter-revealed{animation:paper-open .55s ease-out}.final-landscape{position:relative;width:min(100%,470px);height:235px;margin:24px auto 0;overflow:hidden;border-bottom:1px solid #e8bb8738;border-radius:50% 50% 0 0;background:linear-gradient(180deg,#e9b7d20b,#14122c30)}.final-moon{position:absolute;top:16px;left:calc(50% - 32px);width:64px;height:64px;border-radius:50%;background:#f3dcbb;box-shadow:0 0 27px #f3d9ba66,0 0 75px #e1a9c744}.hill{position:absolute;bottom:-73px;width:125%;height:143px;border-radius:50% 50% 0 0}.hill-back{left:-37%;background:linear-gradient(135deg,#3b3155,#292548)}.hill-front{right:-39%;bottom:-91px;background:linear-gradient(120deg,#302743,#1a1832)}.final-lantern{position:absolute;z-index:2;top:83px;color:#ffe7b0;font-size:18px;text-shadow:0 0 15px #ffe0a6;animation:lantern-drift 4s ease-in-out infinite}.final-lantern-a{left:23%}.final-lantern-b{right:23%;top:111px;animation-delay:-2s}.final-creature{position:absolute;z-index:3;bottom:25px;left:calc(50% - 25px);font-size:43px;filter:drop-shadow(0 2px 9px #edbad266);animation:cat-float 4s ease-in-out infinite}.final-flower{position:absolute;z-index:3;bottom:21px;left:29%;color:#efa6c7;font-size:22px}.share-button{display:inline-flex;align-items:center;gap:7px;margin-top:19px;padding:8px;border:0;color:#c5b2ca;background:transparent;cursor:pointer;font-size:11px}.share-button:hover{color:#f5c0d8}
+.bottom-bar{position:relative;z-index:2;display:flex;width:min(100%,1040px);align-items:center;justify-content:space-between;margin:auto auto 0;padding-top:12px}.bottom-signature{display:flex;align-items:center;gap:8px;color:#92879d;font-size:10px;letter-spacing:.04em}.simulate-button{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid #efd0df35;border-radius:999px;color:#d9c5dc;background:#ffffff06;cursor:pointer;font-size:11px;transition:background .2s,border-color .2s}.simulate-button:hover{border-color:#edb1cd70;background:#ffffff0d}.simulate-button svg{color:#f2c4d9}.toast{position:fixed;z-index:20;right:20px;bottom:66px;max-width:min(360px,calc(100vw - 40px));padding:12px 16px;border:1px solid #f0cce344;border-radius:9px;color:#f4e7f2;background:#262039;box-shadow:0 10px 40px #03020e70;font-size:12px;line-height:1.45}
+.editor-scrim{position:fixed;z-index:30;inset:0;display:flex;justify-content:flex-end;background:#080615a8;backdrop-filter:blur(8px)}.editor-panel{display:flex;width:min(100%,480px);height:100%;flex-direction:column;border-left:1px solid #f1d2e126;background:linear-gradient(150deg,#211a36,#171426 75%);box-shadow:-20px 0 80px #05030d66}.editor-head{display:flex;align-items:center;justify-content:space-between;padding:25px 25px 18px;border-bottom:1px solid #ffffff12}.editor-kicker{color:#e5a9c5;font-size:9px;font-weight:600;letter-spacing:.17em}.editor-head h2{margin:7px 0 0;color:#fff2f8;font-family:var(--serif);font-size:26px;font-weight:400}.editor-tabs{display:flex;gap:4px;overflow-x:auto;padding:12px 20px 0;border-bottom:1px solid #ffffff12;scrollbar-width:none}.editor-tabs button{flex:1;min-width:max-content;padding:11px 8px;border:0;border-bottom:2px solid transparent;color:#a99bb1;background:transparent;cursor:pointer;font-size:11px}.editor-tabs button.tab-active{border-color:#e9a7c7;color:#f6d4e4}.editor-body{flex:1;overflow:auto;padding:20px 25px 34px;overscroll-behavior:contain}.editor-section{display:grid;gap:15px}.editor-hint{margin:0 0 2px;color:#b9adbf;font-size:12px;line-height:1.65}.editor-field{display:grid;gap:7px;color:#d9c9df;font-size:11px}.editor-field input,.editor-field textarea,.edit-item input,.edit-item textarea,.edit-photo-fields input{width:100%;padding:11px 12px;border:1px solid #ffffff1b;border-radius:7px;color:#f3e7f2;background:#ffffff08;font-size:13px;line-height:1.5;resize:vertical}.editor-field textarea,.edit-item textarea{min-height:78px}.editor-field input:focus,.editor-field textarea:focus,.edit-item input:focus,.edit-item textarea:focus{border-color:#e9a7c777;outline:0}.editor-share{display:grid;justify-items:start;gap:8px;padding-top:9px}.editor-share small,.field-caption{color:#a99ab1;font-size:10px;line-height:1.5}.edit-item{display:grid;gap:9px;padding:13px;border:1px solid #ffffff15;border-radius:8px;background:#ffffff04}.edit-item-top{display:flex;align-items:center;justify-content:space-between;color:#e1aec7;font-size:10px;letter-spacing:.08em;text-transform:uppercase}.remove-button{display:grid;width:29px;height:29px;place-items:center;border:0;border-radius:50%;color:#c3b4c8;background:transparent;cursor:pointer}.remove-button:hover{color:#ffb5ce;background:#ffffff0b}.add-button{display:inline-flex;min-height:41px;align-items:center;justify-content:center;gap:7px;border:1px dashed #e6a8c455;border-radius:7px;color:#e9b5cd;background:#e9a7c50a;cursor:pointer;font-size:12px}.add-button:hover{background:#e9a7c518}.upload-zone{display:grid;justify-items:center;gap:8px;padding:20px;border:1px dashed #e6a8c455;border-radius:8px;color:#ebc8d8;background:#ffffff05;cursor:pointer}.upload-zone svg{color:#eeb7d0}.upload-zone b{font-size:12px}.upload-zone span{color:#a99bb1;font-size:10px}.edit-photo{display:grid;grid-template-columns:68px 1fr 28px;align-items:center;gap:10px;padding:9px;border:1px solid #ffffff14;border-radius:8px}.edit-photo img{width:68px;height:68px;border-radius:5px;object-fit:cover;background:#3c3152}.edit-photo-fields{display:grid;gap:7px}.edit-photo-fields input{padding:8px;font-size:11px}.editor-footer{display:flex;justify-content:flex-end;gap:9px;padding:15px 24px calc(15px + env(safe-area-inset-bottom));border-top:1px solid #ffffff12;background:#171426}
+.lightbox{position:fixed;z-index:40;inset:0;display:flex;align-items:center;justify-content:center;gap:15px;padding:60px 20px 30px;background:#080611ed;backdrop-filter:blur(9px)}.lightbox-close{position:absolute;top:20px;right:20px}.lightbox-figure{display:grid;max-width:min(760px,calc(100vw - 116px));max-height:calc(100svh - 110px);gap:10px;margin:0}.lightbox-figure img{max-width:100%;max-height:calc(100svh - 170px);border:1px solid #f5d3e349;border-radius:9px;object-fit:contain;box-shadow:0 18px 70px #0008}.lightbox-figure figcaption{display:grid;gap:4px;color:#f6e8f1;text-align:center}.lightbox-figure figcaption b{font-family:var(--serif);font-size:19px;font-weight:400}.lightbox-figure figcaption span{color:#b9aabc;font-size:12px}.lightbox-arrow{display:grid;width:38px;height:38px;flex:0 0 auto;place-items:center;border:1px solid #ffffff22;border-radius:50%;color:#f4dce9;background:#ffffff0a;cursor:pointer}.lightbox-arrow:hover{background:#ffffff18}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}
+@keyframes twinkle{0%{opacity:.28;transform:scale(.72)}100%{opacity:.95;transform:scale(1.2)}}@keyframes lantern-drift{0%,100%{translate:0 0}50%{translate:5px -15px}}@keyframes firefly{0%,100%{opacity:.2;transform:translate(0,0)}50%{opacity:1;transform:translate(11px,-13px)}}@keyframes cat-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}@keyframes cat-sleep{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(3px) scale(1.04,.98)}}@keyframes cat-pop{0%{transform:scale(.8)}60%{transform:scale(1.13)}100%{transform:scale(1)}}@keyframes z-float{0%,100%{opacity:.45;transform:translateY(0)}50%{opacity:1;transform:translate(5px,-12px)}}@keyframes rose-float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-9px) rotate(4deg)}}@keyframes flower-spin{to{transform:rotate(360deg)}}@keyframes candle-flicker{0%{transform:scale(.8) rotate(-4deg);opacity:.8}100%{transform:scale(1.05) rotate(5deg);opacity:1}}@keyframes cake-pop{0%{transform:translateY(0) scale(1)}50%{transform:translateY(-9px) scale(1.04)}100%{transform:translateY(0) scale(1)}}@keyframes confetti-fall{0%{translate:0 -15px;rotate:0deg;opacity:0}10%{opacity:1}100%{translate:var(--drift) 290px;rotate:calc(var(--i) * 43deg);opacity:0}}@keyframes paper-open{0%{opacity:.55;transform:rotate(-1deg) translateY(7px)}100%{opacity:1;transform:rotate(-.5deg) translateY(0)}}
+@media(min-width:700px){.world{padding-right:40px;padding-left:40px}.topbar{height:76px}.story-screen{min-height:calc(100svh - 150px);padding-top:38px;padding-bottom:50px}h1{font-size:68px}.moon{width:118px;height:118px;right:19%;top:10%}.moon:after{width:110px;height:110px;left:27px;top:-10px}.lantern-one{left:16%;top:35%}.lantern-two{right:17%;top:50%}.lantern-three{left:23%;top:75%}}
+@media(max-width:480px){.world{padding:0 19px calc(15px + env(safe-area-inset-bottom))}.topbar{height:60px;grid-template-columns:38px 1fr 82px}.icon-button{width:35px;height:35px}.chapter-status{font-size:9px;letter-spacing:.055em}.progress-wrap{margin-top:1px}.story-screen{min-height:calc(100svh - 125px);padding:24px 0 30px}.eyebrow{margin-bottom:11px;font-size:9px}h1{font-size:46px}.intro-copy,.story-copy{margin-top:16px;font-size:17px;line-height:1.58}.cover-illustration{height:170px;margin-top:12px;transform:scale(.92)}.cover-note{max-width:275px;margin-top:17px;font-size:11px}.rose-scene{width:180px;height:180px;margin-top:15px}.rose{font-size:69px}.cake-scene{transform:scale(.91);margin-top:-2px;margin-bottom:-2px}.button-wish{max-width:100%;padding-right:17px;padding-left:17px;font-size:12px}.quiz-panel{margin-top:16px}.quiz-panel h2{font-size:22px}.answer-option{min-height:45px;padding:10px 12px;font-size:12px}.answer-reveal{font-size:14px}.sleeping-cat{width:180px;height:180px;margin-top:21px}.cat-orbit{width:145px;height:63px}.sleep-cat-emoji{font-size:66px}.gift-scene{transform:scale(.9);margin-top:7px;margin-bottom:-7px}.memory-wrap{margin-top:18px}.memory-entry{min-height:169px;padding:22px 19px}.memory-entry h2{font-size:22px}.memory-entry p{font-size:13px}.gallery-grid{gap:8px;margin-top:15px}.photo-tile{border-radius:6px}.photo-caption{padding:23px 8px 8px}.photo-caption b{font-size:12px}.photo-caption small{font-size:9px}.letter-paper{min-height:210px;margin-top:21px;padding:24px}.letter-paper p{font-size:25px}.final-landscape{height:205px;margin-top:17px}.screen-9 .story-copy{font-size:16px}.bottom-bar{padding-top:5px}.bottom-signature{font-size:9px}.simulate-button{padding:7px 10px;font-size:10px}.editor-head{padding:20px 18px 15px}.editor-tabs{padding-right:12px;padding-left:12px}.editor-body{padding-right:18px;padding-left:18px}.editor-footer{padding-right:18px;padding-left:18px}.lightbox{gap:7px;padding-right:8px;padding-left:8px}.lightbox-arrow{width:32px;height:32px}.lightbox-figure{max-width:calc(100vw - 92px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.cover-card{width:min(100%,520px);padding:19px 26px 23px;border:1px solid #f3d9e62b;border-radius:12px;background:linear-gradient(145deg,#241a38d9,#18142fdf);box-shadow:0 20px 70px #0807183b;backdrop-filter:blur(8px)}
+.cover-card h1{max-width:100%;margin:0 auto}
+.button-wish:before{z-index:0}
+.button-wish>span{position:relative;z-index:1}
+@media(max-width:480px){.cover-card{padding:16px 17px 19px}.cover-illustration{height:150px;margin-top:8px;transform:scale(.88)}}
+    </style>
+    <style>
+      .cake-cat{position:absolute;top:auto;right:auto;bottom:-4px;left:calc(50% - 22px);z-index:5;font-size:38px;line-height:1;filter:drop-shadow(0 3px 7px #08071870);animation:cat-sit 2.8s ease-in-out infinite}
+      .cake-cat span{position:absolute;top:-8px;right:-11px;color:#ffbfd9;font-size:13px;opacity:.85;animation:cat-heart 2s ease-in-out infinite}
+      .age-candles{bottom:160px;gap:12px;align-items:flex-end}
+      .age-candle{position:relative;display:grid;min-width:37px;height:52px;place-items:center;color:#fff4d8;font-family:Georgia,serif;font-size:43px;font-weight:700;line-height:1;text-shadow:0 0 5px #fff3cc,0 0 15px #ffd879,0 0 28px #ffbd5b;filter:drop-shadow(0 0 7px #ffd879aa);animation:number-flicker 2.6s ease-in-out infinite alternate}
+      .age-candle:last-child{animation-delay:-.8s}
+      .age-candle:before{position:absolute;top:-16px;left:50%;width:9px;height:14px;border-radius:60% 40% 55% 45%;background:#ffe27e;box-shadow:0 0 12px 4px #ffcf6e99;content:"";transform:translateX(-50%);animation:candle-flicker .7s ease-in-out infinite alternate}
+      .age-candle:after{position:absolute;top:-19px;left:50%;width:13px;height:16px;border-top:2px solid #fff0d9aa;border-radius:50%;content:"";opacity:0;transform:translateX(-50%)}
+      .cake-blowing .age-candle:before{animation:candle-blow .55s ease-out forwards}
+      .cake-blowing .age-candle:last-child:before{animation-delay:.18s}
+      .cake-blowing .age-candle:after{animation:smoke-puff .8s ease-out forwards}
+      .cake-blowing .age-candle:last-child:after{animation-delay:.18s}
+      .cake-blowing .age-candle{animation:number-glow-fade .75s ease-out forwards}
+      .cake-blowing .age-candle:last-child{animation-delay:.18s}
+      .cake-blowing .cake-cat{animation:cat-cheer .7s ease-out}
+      .cake-celebrated .cake-cat{animation:cat-celebrate 1.5s ease-in-out infinite}
+      .cake-celebrated .cake{animation:cake-pop .72s cubic-bezier(.2,.8,.2,1)}
+      @keyframes candle-blow{0%{opacity:1;transform:scale(1)}45%{opacity:.9;transform:translate(5px,-4px) scale(.8,.55)}100%{opacity:0;transform:translate(12px,-12px) scale(.25,0)}}
+      @keyframes smoke-puff{0%{opacity:0;transform:translateY(3px) scale(.5)}35%{opacity:.75}100%{opacity:0;transform:translate(4px,-17px) scale(1.3)}}
+      @keyframes cat-sit{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(2deg)}}
+      @keyframes cat-heart{0%,100%{transform:scale(.8);opacity:.55}50%{transform:scale(1.15);opacity:1}}
+      @keyframes cat-cheer{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-8px) rotate(-8deg)}70%{transform:translateY(0) rotate(5deg)}}
+      @keyframes cat-celebrate{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+      @keyframes number-flicker{0%{text-shadow:0 0 5px #fff3cc,0 0 15px #ffd879,0 0 28px #ffbd5b}100%{text-shadow:0 0 8px #fff5dc,0 0 20px #ffd879,0 0 36px #ffbd5b}}
+      @keyframes number-glow-fade{0%,35%{opacity:1}100%{opacity:.55;text-shadow:0 0 2px #fff3cc,0 0 5px #ffd879}}
+      @media(max-width:480px){.cake-cat{bottom:-2px;font-size:35px}}
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "react": "https://esm.sh/react@18.3.1",
+          "react/jsx-runtime": "https://esm.sh/react@18.3.1/jsx-runtime",
+          "react/jsx-dev-runtime": "https://esm.sh/react@18.3.1/jsx-dev-runtime",
+          "react-dom": "https://esm.sh/react-dom@18.3.1?external=react",
+          "react-dom/client": "https://esm.sh/react-dom@18.3.1/client?external=react",
+          "framer-motion": "https://esm.sh/framer-motion@11.11.17?external=react,react-dom",
+          "lucide-react": "https://esm.sh/lucide-react@0.468.0?external=react"
+        }
+      }
+    </script>
+    <script src="https://unpkg.com/@babel/standalone@7.26.10/babel.min.js" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <div id="root"><p style="color:#f6edf7;text-align:center;padding:3rem;font-family:system-ui">Loading your little birthday world…</p></div>
+    <script type="text/babel" data-type="module" data-presets="react">
+import React, { useEffect, useRef, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import { AnimatePresence, motion } from 'framer-motion';
+import {
+  ArrowLeft, ArrowRight, Check, ChevronLeft, ChevronRight, CloudUpload,
+  Copy, Heart, ImagePlus, Music3, Pencil, Plus, RotateCcw, Sparkles,
+  VolumeX, X,
+} from 'lucide-react';
+
+const starterStory = {
+  name: 'Bulú',
+  greeting: 'Bulú gi bird day 🐱',
+  intro: 'Somewhere between the moon and the quiet little stars, a tiny world has been waiting just for you.',
+  wishMessage: 'Today, the whole sky is making a little room to celebrate the way you make the world brighter.',
+  letter: 'I hope this next year gives back a little of the warmth, laughter, and softness you give to everyone around you. You deserve all the lovely things that find their way to you. Happy birthday, my favorite human.',
+  finalMessage: 'Every little road in this world leads back to you. I’m so glad you’re here.',
+  memories: [
+    { title: 'The almost-too-late night', text: 'One more story turned into a whole night of talking. I would happily do it again.' },
+    { title: 'Our very serious plan', text: 'We had a plan, a backup plan, and absolutely no idea what we were doing. Perfect.' },
+    { title: 'The small, perfect bit', text: 'That ordinary afternoon that somehow became one of my favorite memories.' },
+  ],
+  photos: [
+    { src: 'image/WhatsApp%20Image%202026-11-29%20at%208.21.15%20PM.jpeg', caption: 'Ahambei fajaba foto ama', description: '.' },
+    { src: 'image/WhatsApp%20Image%202026-11-29%20at%208.21.08%20PM.jpeg', caption: 'khechor ama suba', description: '.' },
+    { src: 'image/WhatsApp%20Image%202026-11-29%20at%208.21.07%20PM.jpeg', caption: 'khechor ani suuba', description: '.' },
+    { src: 'image/WhatsApp%20Image%202026-11-29%20at%208.21.07%20PM%20%281%29.jpeg', caption: 'khechor ahum suuba', description: '.' },
+    { src: 'image/WhatsApp%20Image%202026-11-29%20at%208.20.01%20PM.jpeg', caption: 'Minok 1', description: '.' },
+    { src: 'image/WhatsApp%20Image%202026-11-29%20at%208.20.00%20PM.jpeg', caption: 'Minok 2', description: '.' },
+    { src: 'image/WhatsApp%20Image%202026-11-29%20at%208.20.00%20PM%20%281%29.jpeg', caption: 'Minok ahum suuba', description: '.' },
+  ],
+  quiz: [
+    { question: 'What do I admire about you most?', options: ['How kind you are', 'Your wonderfully odd jokes', 'The way you keep going'], response: 'All of these, actually. You have a way of making people feel seen, and that is a rare kind of magic.' },
+    { question: 'Which memory makes me smile every time?', options: ['Our late-night talks', 'That ridiculous little adventure', 'A quiet day together'], response: 'The best memories are the ones that still make us laugh for no particular reason. I keep all of them.' },
+    { question: 'What makes you wonderfully, unmistakably you?', options: ['Your big heart', 'Your curious mind', 'All your little things'], response: 'It is the whole constellation of you. Every little thing belongs exactly where it is.' },
+  ],
+};
+
+const chapters = [
+  { eyebrow: 'A little birthday quest', title: 'A small world, made for you' },
+  { eyebrow: 'Moment one · a birthday wish', title: 'For you, under every star' },
+  { eyebrow: 'Moment two · make a wish', title: 'One little wish for the sky' },
+  { eyebrow: 'Moment three · a few Bulú questions', title: 'How well do you know?' },
+  { eyebrow: 'Moment four · a sleepy-cat cheer', title: 'A very sleepy birthday' },
+  { eyebrow: 'Moment five · a note for you', title: 'Something tucked inside' },
+  { eyebrow: 'Moment six · those exact moments', title: 'The little things we keep' },
+  { eyebrow: 'Moment seven · birthday photos', title: 'A few moments, kept close' },
+  { eyebrow: 'Moment eight · the finale', title: 'A letter from my heart' },
+  { eyebrow: 'Always with you', title: 'Our little world is yours' },
+];
+
+const stars = Array.from({ length: 44 }, (_, index) => ({
+  left: `${(index * 47 + 13) % 100}%`,
+  top: `${(index * 67 + 7) % 100}%`,
+  delay: `${(index % 9) * -0.65}s`,
+  size: index % 8 === 0 ? 3 : 2,
+}));
+
+const previousStarterPhotoSources = [
+  'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=85',
+  'https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=85',
+  'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=85',
+  'https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=1200&q=85',
+  'https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=85',
+  'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=85',
+  'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=85',
+];
+
+function migrateStarterPhotos(story) {
+  if (!story?.photos || story.photos.length > starterStory.photos.length) return story;
+  const isStarterGallery = story.photos.every((photo, index) => photo.src === starterStory.photos[index].src
+    || photo.src === previousStarterPhotoSources[index]
+    || (index === 0 && photo.src.endsWith('WhatsApp Image 2026-11-29 at 8.20.00 PM (1).jpeg')));
+  if (!isStarterGallery) return story;
+  const migratedPhotos = story.photos.map((photo, index) => ({
+    ...starterStory.photos[index],
+    caption: photo.caption,
+    description: photo.description,
+  }));
+  return { ...story, photos: [...migratedPhotos, ...starterStory.photos.slice(story.photos.length)] };
+}
+
+function getStartingStory() {
+  try {
+    const shared = new URLSearchParams(window.location.search).get('story');
+    if (shared) return { ...starterStory, ...migrateStarterPhotos(JSON.parse(decodeURIComponent(escape(atob(shared.replace(/-/g, '+').replace(/_/g, '/')))))) };
+  } catch { /* A damaged share link should still open the editable starter story. */ }
+  try {
+    const saved = JSON.parse(localStorage.getItem('birthday-story-v1'));
+    if (saved) return { ...starterStory, ...migrateStarterPhotos(saved) };
+  } catch { /* Storage can be unavailable in private browsing. */ }
+  return starterStory;
+}
+
+function openStoryDatabase() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open('birthday-world', 1);
+    request.onupgradeneeded = () => request.result.createObjectStore('stories');
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+async function loadSavedStory() {
+  try {
+    if (!window.indexedDB) throw new Error('IndexedDB unavailable');
+    const database = await openStoryDatabase();
+    const value = await new Promise((resolve, reject) => {
+      const request = database.transaction('stories', 'readonly').objectStore('stories').get('active');
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    database.close();
+    return value ? migrateStarterPhotos(value) : value;
+  } catch {
+    try { return JSON.parse(localStorage.getItem('birthday-story-v1')); } catch { return null; }
+  }
+}
+
+async function saveStory(story) {
+  try {
+    if (!window.indexedDB) throw new Error('IndexedDB unavailable');
+    const database = await openStoryDatabase();
+    await new Promise((resolve, reject) => {
+      const transaction = database.transaction('stories', 'readwrite');
+      transaction.objectStore('stories').put(story, 'active');
+      transaction.oncomplete = resolve;
+      transaction.onerror = () => reject(transaction.error);
+      transaction.onabort = () => reject(transaction.error);
+    });
+    database.close();
+  } catch {
+    try { localStorage.setItem('birthday-story-v1', JSON.stringify(story)); } catch { /* Storage can be unavailable or full. */ }
+  }
+}
+
+function App() {
+  const [story, setStory] = useState(getStartingStory);
+  const [storyReady, setStoryReady] = useState(false);
+  const [stage, setStage] = useState(0);
+  const [editorOpen, setEditorOpen] = useState(false);
+  const [wishMade, setWishMade] = useState(false);
+  const [wishStarted, setWishStarted] = useState(false);
+  const [wishHeld, setWishHeld] = useState(false);
+  const [quizIndex, setQuizIndex] = useState(0);
+  const [quizAnswer, setQuizAnswer] = useState(null);
+  const [catAwake, setCatAwake] = useState(false);
+  const [giftOpen, setGiftOpen] = useState(false);
+  const [memoryIndex, setMemoryIndex] = useState(0);
+  const [letterOpen, setLetterOpen] = useState(false);
+  const [photoIndex, setPhotoIndex] = useState(null);
+  const [sound, setSound] = useState(false);
+  const [toast, setToast] = useState('');
+  const holdTimer = useRef(null);
+  const celebrationTimer = useRef(null);
+  const audioContext = useRef(null);
+  const fileInput = useRef(null);
+  const chapter = chapters[stage];
+  const activeQuizIndex = story.quiz.length ? quizIndex % story.quiz.length : 0;
+  const activeMemoryIndex = story.memories.length ? memoryIndex % story.memories.length : 0;
+
+  useEffect(() => {
+    let active = true;
+    loadSavedStory().then((savedStory) => {
+      if (!active) return;
+      if (!new URLSearchParams(window.location.search).has('story') && savedStory) setStory({ ...starterStory, ...savedStory });
+      setStoryReady(true);
+    });
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
+    if (storyReady) saveStory(story);
+  }, [story, storyReady]);
+
+  useEffect(() => {
+    if (sound && stage > 0) playChime();
+  }, [stage, sound]);
+
+  useEffect(() => () => {
+    clearTimeout(holdTimer.current);
+    clearTimeout(celebrationTimer.current);
+  }, []);
+
+  function playChime() {
+    try {
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      audioContext.current ||= new Audio();
+      const context = audioContext.current;
+      const oscillator = context.createOscillator();
+      const volume = context.createGain();
+      oscillator.type = 'sine';
+      oscillator.frequency.value = 660;
+      volume.gain.setValueAtTime(0.0001, context.currentTime);
+      volume.gain.exponentialRampToValueAtTime(0.04, context.currentTime + 0.02);
+      volume.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + 0.48);
+      oscillator.connect(volume).connect(context.destination);
+      oscillator.start();
+      oscillator.stop(context.currentTime + 0.5);
+    } catch { /* Audio is an optional flourish. */ }
+  }
+
+  function goTo(nextStage) {
+    setStage(Math.max(0, Math.min(9, nextStage)));
+    setPhotoIndex(null);
+  }
+
+  function holdWish() {
+    if (wishStarted || wishMade) return;
+    setWishHeld(true);
+    holdTimer.current = setTimeout(startWish, 1650);
+  }
+
+  function startWish() {
+    if (wishStarted || wishMade) return;
+    clearTimeout(holdTimer.current);
+    setWishHeld(false);
+    setWishStarted(true);
+    celebrationTimer.current = setTimeout(() => setWishMade(true), 950);
+  }
+
+  function releaseWish() {
+    clearTimeout(holdTimer.current);
+    setWishHeld(false);
+  }
+
+  function simulate() {
+    if (stage === 0) return goTo(1);
+    if (stage === 2) { setWishStarted(true); setWishMade(true); }
+    if (stage === 3) setQuizAnswer(0);
+    if (stage === 4) setCatAwake(true);
+    if (stage === 5) setGiftOpen(true);
+    if (stage === 7 && story.photos.length) setPhotoIndex(0);
+    if (stage === 8) setLetterOpen(true);
+    if (stage === 9) goTo(0);
+    if (stage === 1 || stage === 6) goTo(stage + 1);
+  }
+
+  function updateStory(key, value) { setStory((current) => ({ ...current, [key]: value })); }
+
+  async function addPhotos(files) {
+    const newPhotos = await Promise.all([...files].map((file) => new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const image = new Image();
+        image.onload = () => {
+          const scale = Math.min(1, 1200 / Math.max(image.width, image.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(image.width * scale);
+          canvas.height = Math.round(image.height * scale);
+          canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+          resolve({ src: canvas.toDataURL('image/jpeg', 0.78), caption: file.name.replace(/\.[^.]+$/, ''), description: 'A moment worth keeping.' });
+        };
+        image.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    })));
+    updateStory('photos', [...story.photos, ...newPhotos]);
+  }
+
+  function notify(message) {
+    setToast(message);
+    setTimeout(() => setToast(''), 2400);
+  }
+
+  async function shareStory() {
+    const shareable = { ...story };
+    const photos = shareable.photos.map((photo) => ({ ...photo, src: photo.src.startsWith('data:') ? '' : photo.src }));
+    const encoded = btoa(unescape(encodeURIComponent(JSON.stringify({ ...shareable, photos }))))
+      .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    const url = new URL(window.location.href);
+    url.search = `?story=${encoded}`;
+    try {
+      await navigator.clipboard.writeText(url.toString());
+      notify('Your story link is copied. Uploaded photos stay on this device.');
+    } catch {
+      window.prompt('Copy your birthday story link', url.toString());
+    }
+  }
+
+  function updateMemory(memoryIndex, key, value) {
+    updateStory('memories', story.memories.map((memory, index) => index === memoryIndex ? { ...memory, [key]: value } : memory));
+  }
+
+  function updatePhoto(photoIndex, key, value) {
+    updateStory('photos', story.photos.map((photo, index) => index === photoIndex ? { ...photo, [key]: value } : photo));
+  }
+
+  function updateQuiz(quizIndex, key, value) {
+    updateStory('quiz', story.quiz.map((question, index) => index === quizIndex ? { ...question, [key]: value } : question));
+  }
+
+  const button = (label, action, kind = 'quiet', extra = null) => (
+    <button className={`button button-${kind}`} onClick={action} type="button">{extra}{label}</button>
+  );
+
+  return (
+    <main className="world min-h-screen">
+      <div className="sky" aria-hidden="true">
+        <div className="moon" />
+        {stars.map((star, index) => <i key={index} className="star" style={{ left: star.left, top: star.top, animationDelay: star.delay, width: star.size, height: star.size }} />)}
+        <span className="lantern lantern-one">✦</span><span className="lantern lantern-two">✦</span><span className="lantern lantern-three">✦</span>
+        <span className="firefly firefly-one" /><span className="firefly firefly-two" /><span className="firefly firefly-three" />
+      </div>
+
+      <header className="topbar">
+        <button className="icon-button back-button" aria-label="Go back" onClick={() => goTo(stage - 1)} disabled={stage === 0} title="Back"><ArrowLeft size={18} /></button>
+        <div className="chapter-status"><span className="status-dot" />{stage === 0 ? 'A private little quest' : `Moment ${stage} of 9`}</div>
+        <div className="top-actions">
+          <button className="icon-button" aria-label={sound ? 'Turn sound off' : 'Turn sound on'} title={sound ? 'Sound on' : 'Sound off'} onClick={() => setSound(!sound)}>{sound ? <Music3 size={17} /> : <VolumeX size={17} />}</button>
+          <button className="icon-button edit-trigger" aria-label="Personalize this story" title="Personalize" onClick={() => setEditorOpen(true)}><Pencil size={16} /></button>
+        </div>
+      </header>
+
+      <div className="progress-wrap" aria-label={`Story progress ${stage} of 9`}>
+        <div className="progress-track"><motion.div className="progress-fill" animate={{ width: `${stage === 0 ? 0 : stage / 9 * 100}%` }} transition={{ duration: 0.7, ease: 'easeOut' }} /></div>
+      </div>
+
+      <AnimatePresence mode="wait">
+        <motion.section key={stage} className={`story-screen screen-${stage}`} initial={{ opacity: 0, y: 17, filter: 'blur(3px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -12, filter: 'blur(2px)' }} transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}>
+          <p className="eyebrow">{stage === 3 ? chapter.eyebrow.replace('Bulú', story.name) : chapter.eyebrow}</p>
+          {stage !== 0 && <h1>{stage === 1 ? `A birthday wish for ${story.name}` : stage === 9 ? `With love, ${story.name}` : chapter.title}</h1>}
+
+          {stage === 0 && <>
+            <div className="cover-card">
+              <h1>{story.greeting}</h1>
+              <div className="cover-illustration" aria-label="A little moon cat with a birthday cake" role="img">
+                <span className="cover-moon" /><span className="cover-star star-a">✦</span><span className="cover-star star-b">✧</span>
+                <span className="cover-cat">🐈</span><span className="cover-cake">🎂</span><span className="cover-flower">✿</span>
+              </div>
+              <p className="cover-subtitle">A little magical journey awaits you...</p>
+              <p className="intro-copy">{story.intro}</p>
+              <div className="cover-note"><Sparkles size={15} /><span>There are little pieces of us tucked into this place.</span></div>
+              <div className="screen-actions">{button('Let’s begin', () => goTo(1), 'primary', <Sparkles size={17} />)}</div>
+            </div>
+          </>}
+
+          {stage === 1 && <>
+            <div className="rose-scene" aria-hidden="true"><span className="rose-glow" /><span className="rose">🌹</span><span className="rose-petal petal-one">✿</span><span className="rose-petal petal-two">✧</span></div>
+            <p className="story-copy">{story.wishMessage}</p>
+            <p className="small-note">I’m so glad the universe made room for you.</p>
+            <div className="screen-actions">{button('Keep wandering', () => goTo(2), 'primary', <ArrowRight size={17} />)}</div>
+          </>}
+
+          {stage === 2 && <>
+            <div className={`cake-scene ${wishStarted ? 'cake-blowing' : ''} ${wishMade ? 'cake-celebrated' : ''}`}>
+              <div className="crescent">☾</div>
+              <div className="cake-candles age-candles" role="img" aria-label="Sixteen-shaped birthday candles"><span className="age-candle">1</span><span className="age-candle">6</span></div>
+              <div className="cake cake-top" /><div className="cake cake-mid" /><div className="cake cake-bottom" />
+              <div className="cake-plate" />
+              <div className="cake-cat" aria-hidden="true">🐱<span>♡</span></div>
+              {wishMade && <Confetti />}
+            </div>
+            {!wishMade ? <>
+              <p className="story-copy">Close your eyes, find your tiniest, truest wish, and hold it here.</p>
+              <button className={`button button-wish ${wishHeld ? 'is-holding' : ''}`} onClick={startWish} onPointerDown={holdWish} onPointerUp={releaseWish} onPointerCancel={releaseWish} onPointerLeave={releaseWish} onKeyDown={(event) => { if (event.code === 'Space' && !event.repeat) { event.preventDefault(); holdWish(); } }} onKeyUp={(event) => { if (event.code === 'Space') releaseWish(); }} type="button"><span><Sparkles size={17} /></span><span>{wishStarted ? 'The candles are making a wish…' : wishHeld ? 'Keep holding your wish…' : 'Tap or hold to make a wish'}</span></button>
+              <p className="small-note">Hold until the little light reaches the moon.</p>
+            </> : <>
+              <p className="story-copy celebration-copy">Your wish is on its way. The stars promised to keep it safe.</p>
+              <div className="screen-actions">{button('Collect this moment', () => goTo(3), 'primary', <Heart size={16} />)}</div>
+            </>}
+          </>}
+
+          {stage === 3 && <>
+            {story.quiz.length > 0 ? <div className="quiz-panel">
+              <div className="quiz-count">A little question <span>{activeQuizIndex + 1} / {story.quiz.length}</span></div>
+              <h2>{story.quiz[activeQuizIndex]?.question}</h2>
+              <div className="answer-list">{(story.quiz[activeQuizIndex]?.options || []).map((option, index) => <button key={`${activeQuizIndex}-${index}`} className={`answer-option ${quizAnswer === index ? 'answer-selected' : ''}`} onClick={() => setQuizAnswer(index)}>{option}<span>{quizAnswer === index ? <Check size={16} /> : <span className="answer-dot" />}</span></button>)}</div>
+              <AnimatePresence>{quizAnswer !== null && <motion.div className="answer-reveal" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>{story.quiz[activeQuizIndex]?.response}</motion.div>}</AnimatePresence>
+              <div className="quiz-controls"><button className="text-button" onClick={() => { setQuizIndex(Math.max(0, activeQuizIndex - 1)); setQuizAnswer(null); }} disabled={activeQuizIndex === 0}><ChevronLeft size={15} /> Previous</button><button className="text-button" onClick={() => { setQuizIndex((activeQuizIndex + 1) % story.quiz.length); setQuizAnswer(null); }}>Next question <ChevronRight size={15} /></button></div>
+            </div> : <p className="story-copy">The questions are taking a little nap. Add your own in the editor.</p>}
+            <div className="screen-actions">{button('Keep going', () => goTo(4), 'primary', <ArrowRight size={16} />)}</div>
+          </>}
+
+          {stage === 4 && <>
+            <button className={`sleeping-cat ${catAwake ? 'cat-awake' : ''}`} onClick={() => setCatAwake(!catAwake)} aria-label="Tap the sleepy cat" type="button"><span className="cat-orbit orbit-a" /><span className="cat-orbit orbit-b" /><span className="sleep-cat-emoji">{catAwake ? '🐱' : '😽'}</span><span className="sleep-z">{catAwake ? '✦' : 'z z z'}</span></button>
+            <p className="story-copy">{catAwake ? 'It woke up just long enough to remind you: you are very, very loved.' : 'A tiny birthday guardian has fallen asleep on moon-watch. Tap gently to wake it.'}</p>
+            {catAwake && <div className="screen-actions">{button('Carry on softly', () => goTo(5), 'primary', <ArrowRight size={16} />)}</div>}
+          </>}
+
+          {stage === 5 && <>
+            <button className={`gift-scene ${giftOpen ? 'gift-is-open' : ''}`} aria-label={giftOpen ? 'Gift opened' : 'Open the birthday gift'} onClick={() => setGiftOpen(true)} type="button"><span className="gift-spark gift-spark-a">✦</span><span className="gift-spark gift-spark-b">✧</span><span className="gift-lid"><i /></span><span className="gift-box"><i /></span><span className="gift-message">{giftOpen ? '♡' : ''}</span></button>
+            <p className="story-copy">{giftOpen ? 'A little reminder, wrapped up for you: the world is better with you in it.' : 'There’s something small and golden with your name on it. Tap to open.'}</p>
+            {giftOpen && <div className="screen-actions">{button('Save this little note', () => goTo(6), 'primary', <Heart size={16} />)}</div>}
+          </>}
+
+          {stage === 6 && <>
+            {story.memories.length > 0 ? <div className="memory-wrap">
+              <div className="memory-index">LITTLE THING <span>{String(activeMemoryIndex + 1).padStart(2, '0')} / {String(story.memories.length).padStart(2, '0')}</span></div>
+              <AnimatePresence mode="wait"><motion.article className="memory-entry" key={activeMemoryIndex} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -12 }} transition={{ duration: 0.28 }}><span className="memory-mark">“</span><h2>{story.memories[activeMemoryIndex]?.title}</h2><p>{story.memories[activeMemoryIndex]?.text}</p></motion.article></AnimatePresence>
+              <div className="memory-controls"><button className="icon-button" title="Previous memory" aria-label="Previous memory" onClick={() => setMemoryIndex((activeMemoryIndex - 1 + story.memories.length) % story.memories.length)}><ChevronLeft size={17} /></button><div className="memory-dots">{story.memories.map((memory, index) => <button key={index} aria-label={`Memory ${index + 1}`} className={index === activeMemoryIndex ? 'dot-active' : ''} onClick={() => setMemoryIndex(index)} />)}</div><button className="icon-button" title="Next memory" aria-label="Next memory" onClick={() => setMemoryIndex((activeMemoryIndex + 1) % story.memories.length)}><ChevronRight size={17} /></button></div>
+            </div> : <p className="story-copy">Your favorite little moments will live here. Add a few in the editor.</p>}
+            <div className="screen-actions">{button('See what we kept', () => goTo(7), 'primary', <ArrowRight size={16} />)}</div>
+          </>}
+
+          {stage === 7 && <>
+            {story.photos.length > 0 ? <div className="gallery-grid">{story.photos.map((photo, index) => <button className={`photo-tile photo-${index % 3}`} key={`${photo.caption}-${index}`} onClick={() => setPhotoIndex(index)} aria-label={`Open photo: ${photo.caption}`}><img src={photo.src || undefined} alt={photo.caption} /><span className="photo-fallback">✧</span><span className="photo-caption"><b>{photo.caption}</b><small>{photo.description}</small></span></button>)}</div> : <button className="empty-gallery" onClick={() => setEditorOpen(true)}><ImagePlus size={27} /><span>A few favorite photographs belong here.</span><small>Add photos</small></button>}
+            <p className="small-note">Little snapshots, safe in our pocket of the sky.</p>
+            <div className="screen-actions">{button('One last note', () => goTo(8), 'primary', <ArrowRight size={16} />)}</div>
+          </>}
+
+          {stage === 8 && <>
+            <div className={`letter-paper ${letterOpen ? 'letter-revealed' : ''}`}><span className="letter-rule">a little something, just for you</span><p>{letterOpen ? story.letter : 'There are some things I want you to carry with you into your next trip around the sun.'}</p><span className="letter-signoff">with all my heart</span></div>
+            {!letterOpen ? <div className="screen-actions">{button('Hold a little longer', () => setLetterOpen(true), 'primary', <Heart size={16} />)}</div> : <div className="screen-actions">{button('Keep this close', () => goTo(9), 'primary', <ArrowRight size={16} />)}</div>}
+          </>}
+
+          {stage === 9 && <>
+            <div className="final-landscape" aria-hidden="true"><div className="final-moon" /><div className="hill hill-back" /><div className="hill hill-front" /><span className="final-lantern final-lantern-a">✦</span><span className="final-lantern final-lantern-b">✦</span><span className="final-creature">🐈</span><span className="final-flower">✿</span></div>
+            <p className="story-copy">{story.finalMessage}</p>
+            <div className="screen-actions">{button('Walk this little world again', () => { setWishMade(false); setWishStarted(false); setWishHeld(false); setQuizAnswer(null); setQuizIndex(0); setCatAwake(false); setGiftOpen(false); setLetterOpen(false); setMemoryIndex(0); goTo(0); }, 'primary', <RotateCcw size={16} />)}</div>
+            <button className="share-button" onClick={shareStory}><Copy size={14} /> Copy a little share link</button>
+          </>}
+        </motion.section>
+      </AnimatePresence>
+
+      <footer className="bottom-bar">
+        <span className="bottom-signature"><span className="signature-dot" /> made with a little love</span>
+        <button className="simulate-button" onClick={simulate}><Sparkles size={14} /> Simulate</button>
+      </footer>
+
+      <AnimatePresence>{toast && <motion.div className="toast" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }}>{toast}</motion.div>}</AnimatePresence>
+
+      <AnimatePresence>{editorOpen && <Editor story={story} setStory={setStory} onClose={() => setEditorOpen(false)} onPreview={() => { setEditorOpen(false); goTo(0); }} onShare={shareStory} addPhotos={addPhotos} fileInput={fileInput} updateMemory={updateMemory} updatePhoto={updatePhoto} updateQuiz={updateQuiz} />}</AnimatePresence>
+
+      <AnimatePresence>{photoIndex !== null && story.photos[photoIndex] && <motion.div className="lightbox" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setPhotoIndex(null)}><button className="icon-button lightbox-close" aria-label="Close photo" onClick={() => setPhotoIndex(null)}><X size={20} /></button><button className="lightbox-arrow lightbox-prev" aria-label="Previous photo" onClick={(event) => { event.stopPropagation(); setPhotoIndex((photoIndex - 1 + story.photos.length) % story.photos.length); }}><ChevronLeft /></button><motion.figure className="lightbox-figure" key={photoIndex} initial={{ scale: 0.96, y: 8 }} animate={{ scale: 1, y: 0 }} onClick={(event) => event.stopPropagation()}><img src={story.photos[photoIndex].src || undefined} alt={story.photos[photoIndex].caption} /><figcaption><b>{story.photos[photoIndex].caption}</b><span>{story.photos[photoIndex].description}</span></figcaption></motion.figure><button className="lightbox-arrow lightbox-next" aria-label="Next photo" onClick={(event) => { event.stopPropagation(); setPhotoIndex((photoIndex + 1) % story.photos.length); }}><ChevronRight /></button></motion.div>}</AnimatePresence>
+      <input ref={fileInput} className="visually-hidden" type="file" accept="image/*" multiple onChange={(event) => { if (event.target.files?.length) addPhotos(event.target.files); event.target.value = ''; }} />
+    </main>
+  );
+}
+
+function Confetti() {
+  return <div className="confetti" aria-hidden="true">{Array.from({ length: 28 }, (_, index) => <i key={index} style={{ left: `${(index * 47 + 3) % 100}%`, '--i': index, '--hue': `${(index * 39 + 15) % 360}`, '--drift': `${(index - 13) * 2}px`, '--duration': `${2.2 + (index % 7) * 0.22}s` }} />)}</div>;
+}
+
+function Editor({ story, setStory, onClose, onPreview, onShare, addPhotos, fileInput, updateMemory, updatePhoto, updateQuiz }) {
+  const [tab, setTab] = useState('story');
+  const change = (key, value) => setStory((current) => ({ ...current, [key]: value }));
+  const field = (label, key, multiline = false) => <label className="editor-field"><span>{label}</span>{multiline ? <textarea value={story[key]} onChange={(event) => change(key, event.target.value)} rows="3" /> : <input value={story[key]} onChange={(event) => change(key, event.target.value)} />}</label>;
+
+  return <motion.div className="editor-scrim" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+    <motion.aside className="editor-panel" initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }} transition={{ type: 'spring', damping: 30, stiffness: 280 }}>
+      <div className="editor-head"><div><span className="editor-kicker">YOUR LITTLE WORLD</span><h2>Make it yours</h2></div><button className="icon-button" aria-label="Close editor" onClick={onClose}><X size={19} /></button></div>
+      <div className="editor-tabs" role="tablist">{[['story', 'Story'], ['memories', 'Memories'], ['photos', 'Photos'], ['quiz', 'Questions']].map(([key, label]) => <button key={key} role="tab" aria-selected={tab === key} className={tab === key ? 'tab-active' : ''} onClick={() => setTab(key)}>{label}</button>)}</div>
+      <div className="editor-body">
+        {tab === 'story' && <div className="editor-section"><p className="editor-hint">Every word here stays yours. Changes save as you go.</p>{field('Recipient name', 'name')}{field('Opening greeting', 'greeting')}{field('Quest introduction', 'intro', true)}{field('Birthday wish', 'wishMessage', true)}{field('Birthday letter', 'letter', true)}{field('Final message', 'finalMessage', true)}<div className="editor-share"><button className="button button-soft" onClick={onShare}><Copy size={15} /> Copy share link</button><small>Your writing travels with the link; uploaded photos stay on this device.</small></div></div>}
+        {tab === 'memories' && <div className="editor-section"><p className="editor-hint">Keep the details that make the story feel like yours.</p>{story.memories.map((memory, index) => <div className="edit-item" key={index}><div className="edit-item-top"><span>Memory {String(index + 1).padStart(2, '0')}</span><button className="remove-button" aria-label={`Remove memory ${index + 1}`} onClick={() => change('memories', story.memories.filter((_, itemIndex) => itemIndex !== index))}><X size={15} /></button></div><input value={memory.title} aria-label="Memory title" onChange={(event) => updateMemory(index, 'title', event.target.value)} /><textarea value={memory.text} aria-label="Memory description" rows="3" onChange={(event) => updateMemory(index, 'text', event.target.value)} /></div>)}<button className="add-button" onClick={() => change('memories', [...story.memories, { title: 'A little moment', text: 'A detail worth keeping close.' }])}><Plus size={16} /> Add a memory</button></div>}
+        {tab === 'photos' && <div className="editor-section"><p className="editor-hint">Add personal photographs, then give each one its own little caption.</p><button className="upload-zone" onClick={() => fileInput.current?.click()}><CloudUpload size={23} /><b>Add photographs</b><span>JPG, PNG, or another image format</span></button>{story.photos.map((photo, index) => <div className="edit-photo" key={index}><img src={photo.src || undefined} alt="" /><div className="edit-photo-fields"><input aria-label="Photo caption" value={photo.caption} onChange={(event) => updatePhoto(index, 'caption', event.target.value)} /><input aria-label="Photo description" value={photo.description} onChange={(event) => updatePhoto(index, 'description', event.target.value)} /></div><button className="remove-button" aria-label={`Remove photo ${index + 1}`} onClick={() => change('photos', story.photos.filter((_, itemIndex) => itemIndex !== index))}><X size={15} /></button></div>)}</div>}
+        {tab === 'quiz' && <div className="editor-section"><p className="editor-hint">Write the questions, choices, and little reveal after each answer.</p>{story.quiz.map((item, index) => <div className="edit-item" key={index}><div className="edit-item-top"><span>Question {String(index + 1).padStart(2, '0')}</span><button className="remove-button" aria-label={`Remove question ${index + 1}`} onClick={() => change('quiz', story.quiz.filter((_, itemIndex) => itemIndex !== index))}><X size={15} /></button></div><input value={item.question} aria-label="Question" onChange={(event) => updateQuiz(index, 'question', event.target.value)} /><textarea value={item.options.join('\n')} aria-label="Answers, one per line" rows="3" onChange={(event) => updateQuiz(index, 'options', event.target.value.split('\n').slice(0, 5))} /><textarea value={item.response} aria-label="Revealed response" rows="3" onChange={(event) => updateQuiz(index, 'response', event.target.value)} /><small className="field-caption">One answer option per line</small></div>)}<button className="add-button" onClick={() => change('quiz', [...story.quiz, { question: 'What makes you smile?', options: ['A little adventure', 'A long conversation'], response: 'I love being there for all of it.' }])}><Plus size={16} /> Add a question</button></div>}
+      </div>
+      <div className="editor-footer"><button className="button button-quiet" onClick={onClose}>Done</button><button className="button button-primary" onClick={onPreview}><Sparkles size={15} /> Preview story</button></div>
+    </motion.aside>
+  </motion.div>;
+}
+
+createRoot(document.getElementById('root')).render(<App />);
+    </script>
+  </body>
+</html>
